@@ -3,87 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botond Gazda | Building energy and environmental design</title>
-<meta name="description" content="Botond Gazda, MSc student in Energy Efficient and Environmental Building Design at LTH, Lund.">
+<title>Botond Gazda | Sustainable building and computational design</title>
+<meta name="description" content="Botond Gazda, sustainable building designer and computational designer in Copenhagen.">
 <link rel="canonical" href="https://botondgazda.com/">
-<style>
-  :root {
-    --bg: #e9eff3; --ink: #14293a; --muted: #4a6072; --line: #b3c3cf; --sun: #c74a00;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1d29; --ink: #e6eef4; --muted: #9db1c0; --line: #35495a; --sun: #ffa94d; }
-  }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh; background: var(--bg); color: var(--ink);
-    font: 1.0625rem/1.6 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  }
-  .page {
-    max-width: 60rem; min-height: 100vh; margin: 0 auto;
-    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
-    display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 3.5rem);
-  }
-  h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
-  .intro { max-width: 36rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
-  .note { max-width: 36rem; margin-top: 1rem; color: var(--muted); }
-  figure { margin-top: auto; }
-  svg { display: block; width: 100%; height: auto; overflow: visible; }
-  figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
-  .arc { fill: none; stroke: var(--line); stroke-width: 1.5; }
-  .today { stroke: var(--sun); stroke-width: 3.5; stroke-linecap: round; }
-  .horizon { stroke: var(--ink); stroke-width: 1.5; }
-  a { color: inherit; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: .25em; }
-  a:hover { color: var(--sun); }
-  a:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
-</style>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="page">
-  <main>
-    <h1>Botond Gazda</h1>
-    <!-- EDIT: your one-line introduction -->
-    <p class="intro">I study Energy Efficient and Environmental Building Design at LTH in Lund, and I live in Denmark.</p>
-    <!-- EDIT: replace this note when your projects are ready -->
-    <p class="note">Project pages are on their way, covering solar design, early-stage energy simulation, and the cost and climate impact of renovation.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="/"><img src="/assets/logo.png" width="105" height="86" alt="bo. home"></a>
+  <a class="name" href="/">botond gazda</a>
+  <nav aria-label="Main">
+    <a href="/contact/">contact</a>
+    <a href="/curriculum-vitae/">curriculum vitae</a>
+  </nav>
+</header>
 
-  <figure>
-    <svg id="sun" viewBox="0 0 600 200" role="img" aria-label="Sun path over Lund today, compared with the summer and winter solstices"></svg>
-    <figcaption>Today's sun path over Lund, between the winter and summer solstices.</figcaption>
-  </figure>
-
-  <footer>
-    <!-- EDIT: add your LinkedIn and email links here -->
-    <a href="https://github.com/botondg">GitHub</a>
-  </footer>
+<main id="main">
+<h1 class="skip">Projects by Botond Gazda</h1>
+<div class="filters" role="group" aria-label="Filter projects by category">
+  <button type="button" data-category="environmental-analysis" aria-pressed="false"><img src="/assets/icons/environment.svg" alt=""><span>environmental <br>analysis</span></button>
+  <button type="button" data-category="architectural-design" aria-pressed="false"><img src="/assets/icons/architecturaldesign.svg" alt=""><span>architectural <br>design</span></button>
+  <button type="button" data-category="computational-design" aria-pressed="false"><img src="/assets/icons/computationaldesign.svg" alt=""><span>computational <br>design</span></button>
+  <button type="button" data-category="technical-design" aria-pressed="false"><img src="/assets/icons/technicaldesign.svg" alt=""><span>technical <br>design</span></button>
+  <button type="button" data-category="energy-design" aria-pressed="false"><img src="/assets/icons/energy.svg" alt=""><span>energy <br>design</span></button>
+  <button type="button" data-category="software-development" aria-pressed="false"><img src="/assets/icons/software.svg" alt=""><span>software <br>development</span></button>
 </div>
-
-<script>
-  // Sun elevation against azimuth for Lund, in solar time
-  (function () {
-    var rad = Math.PI / 180, lat = 55.7 * rad, tilt = 23.44;
-    function path(declination) {
-      var d = declination * rad, points = [];
-      var sunset = Math.acos(-Math.tan(lat) * Math.tan(d));
-      for (var i = 0; i <= 80; i++) {
-        var h = -sunset + 2 * sunset * i / 80;
-        var el = Math.asin(Math.sin(lat) * Math.sin(d) + Math.cos(lat) * Math.cos(d) * Math.cos(h)) / rad;
-        var az = Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(lat) - Math.tan(d) * Math.cos(lat)) / rad;
-        points.push((300 + az * 2).toFixed(1) + "," + (190 - Math.max(el, 0) * 3).toFixed(1));
-      }
-      return "M" + points.join("L");
-    }
-    var now = new Date();
-    var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
-    var today = -tilt * Math.cos(2 * Math.PI * (day + 10) / 365);
-    document.getElementById("sun").innerHTML =
-      '<path class="arc" d="' + path(tilt) + '"/>' +
-      '<path class="arc" d="' + path(0) + '"/>' +
-      '<path class="arc" d="' + path(-tilt) + '"/>' +
-      '<line class="horizon" x1="0" y1="190" x2="600" y2="190"/>' +
-      '<path class="arc today" d="' + path(today) + '"/>';
-  })();
-</script>
+<!-- data-categories takes one or more of, separated by spaces:
+     environmental-analysis architectural-design computational-design technical-design energy-design software-development -->
+<section class="projects" aria-label="Projects">
+  <p class="empty" role="status" hidden>No projects in this category yet.</p>
+  <article class="project" id="shelfcam" data-categories="computational-design software-development">
+    <div class="label">
+      <h2>shelfCAM</h2>
+      <p>reolREOL - Copenhagen, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="shelfcam-details" aria-label="shelfCAM: project details"><img src="/assets/projects/placeholder.svg" alt=""></button>
+      <div class="details" id="shelfcam-details"><div>
+        <h3>shelfCAM</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="mariakyrkan" data-categories="environmental-analysis energy-design technical-design">
+    <div class="label">
+      <h2>Mariakyrkan</h2>
+      <p>Lund University - Båstad, SE</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="mariakyrkan-details" aria-label="Mariakyrkan: project details"><img src="/assets/projects/placeholder.svg" alt=""></button>
+      <div class="details" id="mariakyrkan-details"><div>
+        <h3>Mariakyrkan - a solar retrofit</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="universitetshuset" data-categories="environmental-analysis energy-design architectural-design">
+    <div class="label">
+      <h2>Universitetshuset</h2>
+      <p>Lund University - Lund, SE</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="universitetshuset-details" aria-label="Universitetshuset: project details"><img src="/assets/projects/placeholder.svg" alt=""></button>
+      <div class="details" id="universitetshuset-details"><div>
+        <h3>Universitetshuset - a daylight retrofit</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="brunnshog-apartments" data-categories="environmental-analysis energy-design architectural-design">
+    <div class="label">
+      <h2>Brunnshög Apartments</h2>
+      <p>Lund University - Lund, SE</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="brunnshog-apartments-details" aria-label="Brunnshög Apartments: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="brunnshog-apartments-details"><div>
+        <h3>Brunnshög Apartments - energy efficient housing</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="resource-screening-mapping" data-categories="environmental-analysis software-development">
+    <div class="label">
+      <h2>Resource Screening/Mapping</h2>
+      <p>zupply.ai - DTU Science Park, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="resource-screening-mapping-details" aria-label="Resource Screening/Mapping: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="resource-screening-mapping-details"><div>
+        <h3>Resource Screening/Mapping</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="digital-twins-platform" data-categories="computational-design software-development">
+    <div class="label">
+      <h2>Digital Twins Platform</h2>
+      <p>zupply.ai - DTU Science Park, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="digital-twins-platform-details" aria-label="Digital Twins Platform: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="digital-twins-platform-details"><div>
+        <h3>Digital Twins Platform</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="beacon-hellowood" data-categories="architectural-design technical-design">
+    <div class="label">
+      <h2>BEACON - HelloWood</h2>
+      <p>studio bo - Zalahaláp, HU</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="beacon-hellowood-details" aria-label="BEACON - HelloWood: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="beacon-hellowood-details"><div>
+        <h3>BEACON - HelloWood</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="glentevej-apartments" data-categories="architectural-design technical-design">
+    <div class="label">
+      <h2>Glentevej Apartments</h2>
+      <p>Lars Gitz Architects - Copenhagen, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="glentevej-apartments-details" aria-label="Glentevej Apartments: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="glentevej-apartments-details"><div>
+        <h3>Glentevej Apartments</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="ziggurat-final-project" data-categories="technical-design computational-design">
+    <div class="label">
+      <h2>Ziggurat Final Project</h2>
+      <p>Ziggurat Global Institute of Technology - Barcelona, ES</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="ziggurat-final-project-details" aria-label="Ziggurat Final Project: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="ziggurat-final-project-details"><div>
+        <h3>Ziggurat Final Project</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="healthcare-center-for-cancer-patients" data-categories="technical-design">
+    <div class="label">
+      <h2>Healthcare Center for Cancer Patients</h2>
+      <p>Copenhagen School of Design and Technology (KEA) - Copenhagen, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="healthcare-center-for-cancer-patients-details" aria-label="Healthcare Center for Cancer Patients: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="healthcare-center-for-cancer-patients-details"><div>
+        <h3>Healthcare Center for Cancer Patients</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="parish-complex-piazza-leonardo" data-categories="architectural-design">
+    <div class="label">
+      <h2>Parish Complex Piazza Leonardo</h2>
+      <p>Politecnico di Milano - Milan, IT</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="parish-complex-piazza-leonardo-details" aria-label="Parish Complex Piazza Leonardo: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="parish-complex-piazza-leonardo-details"><div>
+        <h3>Parish Complex Piazza Leonardo</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="italian-pavilion-expo-2020" data-categories="architectural-design technical-design">
+    <div class="label">
+      <h2>Italian Pavilion Expo 2020</h2>
+      <p>Politecnico di Milano - Milan, IT</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="italian-pavilion-expo-2020-details" aria-label="Italian Pavilion Expo 2020: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="italian-pavilion-expo-2020-details"><div>
+        <h3>Italian Pavilion Expo 2020</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+  <article class="project" id="silos-recreational-center" data-categories="architectural-design technical-design environmental-analysis">
+    <div class="label">
+      <h2>SILOS - Recreational Center</h2>
+      <p>Copenhagen School of Design and Technology (KEA) - Copenhagen, DK</p>
+    </div>
+    <div>
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="silos-recreational-center-details" aria-label="SILOS - Recreational Center: project details"><img src="/assets/projects/placeholder.svg" alt="" loading="lazy"></button>
+      <div class="details" id="silos-recreational-center-details"><div>
+        <h3>SILOS - Recreational Center</h3>
+        <p>Project description coming soon.</p>
+      </div></div>
+    </div>
+  </article>
+</section>
+</main>
+<script src="/projects.js"></script>
 </body>
 </html>
