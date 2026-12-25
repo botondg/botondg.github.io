@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botond Gazda | Building energy and environmental design</title>
+<meta name="description" content="Botond Gazda, MSc student in Energy Efficient and Environmental Building Design at LTH, Lund.">
+<link rel="canonical" href="https://botondgazda.com/">
+<style>
+  :root {
+    --bg: #e9eff3; --ink: #14293a; --muted: #4a6072; --line: #b3c3cf; --sun: #c74a00;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1d29; --ink: #e6eef4; --muted: #9db1c0; --line: #35495a; --sun: #ffa94d; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 1.0625rem/1.6 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  }
+  .page {
+    max-width: 60rem; min-height: 100vh; margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
+    display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 3.5rem);
+  }
+  h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
+  .intro { max-width: 36rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
+  .note { max-width: 36rem; margin-top: 1rem; color: var(--muted); }
+  figure { margin-top: auto; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
+  .arc { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .today { stroke: var(--sun); stroke-width: 3.5; stroke-linecap: round; }
+  .horizon { stroke: var(--ink); stroke-width: 1.5; }
+  a { color: inherit; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  a:hover { color: var(--sun); }
+  a:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h1>Botond Gazda</h1>
+    <!-- EDIT: your one-line introduction -->
+    <p class="intro">I study Energy Efficient and Environmental Building Design at LTH in Lund, and I live in Denmark.</p>
+    <!-- EDIT: replace this note when your projects are ready -->
+    <p class="note">Project pages are on their way, covering solar design, early-stage energy simulation, and the cost and climate impact of renovation.</p>
+  </main>
+
+  <figure>
+    <svg id="sun" viewBox="0 0 600 200" role="img" aria-label="Sun path over Lund today, compared with the summer and winter solstices"></svg>
+    <figcaption>Today's sun path over Lund, between the winter and summer solstices.</figcaption>
+  </figure>
+
+  <footer>
+    <!-- EDIT: add your LinkedIn and email links here -->
+    <a href="https://github.com/botondg">GitHub</a>
+  </footer>
+</div>
+
+<script>
+  // Sun elevation against azimuth for Lund, in solar time
+  (function () {
+    var rad = Math.PI / 180, lat = 55.7 * rad, tilt = 23.44;
+    function path(declination) {
+      var d = declination * rad, points = [];
+      var sunset = Math.acos(-Math.tan(lat) * Math.tan(d));
+      for (var i = 0; i <= 80; i++) {
+        var h = -sunset + 2 * sunset * i / 80;
+        var el = Math.asin(Math.sin(lat) * Math.sin(d) + Math.cos(lat) * Math.cos(d) * Math.cos(h)) / rad;
+        var az = Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(lat) - Math.tan(d) * Math.cos(lat)) / rad;
+        points.push((300 + az * 2).toFixed(1) + "," + (190 - Math.max(el, 0) * 3).toFixed(1));
+      }
+      return "M" + points.join("L");
+    }
+    var now = new Date();
+    var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
+    var today = -tilt * Math.cos(2 * Math.PI * (day + 10) / 365);
+    document.getElementById("sun").innerHTML =
+      '<path class="arc" d="' + path(tilt) + '"/>' +
+      '<path class="arc" d="' + path(0) + '"/>' +
+      '<path class="arc" d="' + path(-tilt) + '"/>' +
+      '<line class="horizon" x1="0" y1="190" x2="600" y2="190"/>' +
+      '<path class="arc today" d="' + path(today) + '"/>';
+  })();
+</script>
+</body>
+</html>
