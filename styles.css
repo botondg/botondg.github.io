@@ -37,7 +37,7 @@ a:hover { text-decoration: underline; text-underline-offset: .3em; text-decorati
   display: flex; justify-content: space-between; gap: .75rem;
 }
 .filters button {
-  display: flex; align-items: center; gap: .35rem; padding: .25rem 0;
+  position: relative; display: flex; align-items: center; gap: .35rem; padding: .25rem 0;
   border: 0; background: none; color: inherit; cursor: pointer;
   font: 500 .71875rem/1.15 "Urbanist", system-ui, sans-serif; text-align: left;
   transition: opacity .2s;
@@ -45,7 +45,24 @@ a:hover { text-decoration: underline; text-underline-offset: .3em; text-decorati
 .filters img { width: 1.75rem; height: 1.75rem; }
 .filters.active button { opacity: .45; }
 .filters.active button:hover, .filters.active [aria-pressed="true"] { opacity: 1; }
-.filters button:hover span, .filters [aria-pressed="true"] span { text-decoration: underline; text-underline-offset: .25em; }
+.filters button:hover span:not(.tip), .filters [aria-pressed="true"] span:not(.tip) { text-decoration: underline; text-underline-offset: .25em; }
+/* The selected filter swaps to its coloured icon. */
+.filters [aria-pressed="true"] .plain, .filters [aria-pressed="false"] .color { display: none; }
+/* Tooltips open after two seconds of hovering, or of keyboard focus. */
+.tip {
+  position: absolute; top: calc(100% + .5rem); left: 0; z-index: 2; width: max-content; max-width: 15rem;
+  padding: .5rem .65rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: .75rem; font-weight: 400; line-height: 1.4; pointer-events: none;
+  opacity: 0; visibility: hidden;
+}
+.filters button:nth-last-child(-n+2) .tip { left: auto; right: 0; }
+/* Not on touch or narrow screens, where even a hidden tooltip would widen the page. */
+@media (hover: none), (max-width: 48rem) { .tip { display: none; } }
+@media (hover: hover) {
+  .filters button:hover .tip, .filters button:focus-visible .tip {
+    opacity: 1; visibility: visible; transition: opacity .15s 2s, visibility 0s 2s !important;
+  }
+}
 .empty { width: var(--column); margin: 3rem auto; color: var(--muted); }
 
 /* Projects */
