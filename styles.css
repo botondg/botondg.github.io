@@ -37,12 +37,12 @@ a:hover { text-decoration: underline; text-underline-offset: .3em; text-decorati
   display: flex; justify-content: space-between; gap: .75rem;
 }
 .filters button {
-  display: flex; align-items: center; gap: .4rem; padding: .25rem 0;
+  display: flex; align-items: center; gap: .35rem; padding: .25rem 0;
   border: 0; background: none; color: inherit; cursor: pointer;
-  font: 500 .75rem/1.15 "Urbanist", system-ui, sans-serif; text-align: left;
+  font: 500 .71875rem/1.15 "Urbanist", system-ui, sans-serif; text-align: left;
   transition: opacity .2s;
 }
-.filters img { width: 1.9rem; height: 1.9rem; }
+.filters img { width: 1.75rem; height: 1.75rem; }
 .filters.active button { opacity: .45; }
 .filters.active button:hover, .filters.active [aria-pressed="true"] { opacity: 1; }
 .filters button:hover span, .filters [aria-pressed="true"] span { text-decoration: underline; text-underline-offset: .25em; }
@@ -121,7 +121,8 @@ html:has(.game[open]) { overflow: hidden; }
   .site-header nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
   .site-header nav a { padding-block: .5rem; }
   .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem .5rem; }
-  .filters button { flex-direction: column; align-items: flex-start; min-height: 2.75rem; }
+  .filters button { flex-direction: column; align-items: flex-start; gap: .4rem; min-height: 2.75rem; font-size: .75rem; }
+  .filters img { width: 1.9rem; height: 1.9rem; }
 }
 @media (max-width: 36rem) {
   .rows, .contact .rows { grid-template-columns: 1fr; gap: 0; }
