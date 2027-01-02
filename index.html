@@ -63,20 +63,19 @@
         <dl class="rows">
           <dt>organization</dt><dd>reolREOL</dd>
           <dt>location</dt><dd>Copenhagen, Denmark</dd>
-          <dt>role</dt><dd>computational designer &amp; workshop assistant</dd>
+          <dt>role</dt><dd>Developer, Computational Designer</dd>
           <dt>project team size</dt><dd>1</dd>
           <dt>tools used</dt><dd>Python, VSCode, Claude Code, Rhino3D, Grasshopper, vCarve, PySide6/Qt, OpenGL, NumPy, Shapely, ezdxf, SketchUp C API</dd>
-          <dt>tags</dt><dd>computational design, software development, cnc, CAM</dd>
+          <dt>tags</dt><dd>software development, computational design, cnc, CAM</dd>
           <dt>duration</dt><dd>4 months (part-time)</dd>
           <dt>description</dt><dd class="text">
           <p>A Windows desktop app that takes custom bookshelves from design to machine code for a Danish furniture workshop. It replaced a multi-step Grasshopper and Sketchup workflow with a singular platform with three connected modules:</p>
           <ul>
-            <li><strong>Design:</strong> a parametric shelf configurator with live 2D and 3D views, sliding doors and cable cut-outs. It also exports a dimensioned PDF drawing set.</li>
-            <li><strong>CAM:</strong> reads SketchUp, Rhino and JSON models into one unified geometry model. It detects every board crossing and generates the slits, drill holes, door grooves and engraved part IDs. Boards too long for a sheet are split with interlocking finger joints.</li>
-            <li><strong>Toolpaths:</strong> turns the nested DXF sheets into G-code, with profile, pocket and engraving operations, ramped entries and automatic tool changes.</li>
+            <li><strong>Design:</strong> a parametric shelf configurator which also exports a dimensioned PDF drawing set.</li>
+            <li><strong>CAM:</strong> reads and turns SketchUp, Rhino and JSON models into one unified geometry model. It generates the 2D elements and nests them on the sheets, saving offcuts for the next project.</li>
+            <li><strong>Toolpaths:</strong> turns the nested DXF sheets into G-code.</li>
           </ul>
-          <p>The nesting engine uses FFT-based correlation on raster masks to find candidate positions, then verifies each one with exact polygon geometry. It respects grain direction, reuses leftover sheets and packs parts to leave the largest possible offcut.</p>
-          <p>The software reduced the time of the design to production workflow from 3-4 hours to 5-10 minutes.</p>
+          <p>The software reduced the time of the design to production workflow of one shelving system from 3-4 hours to 5-10 minutes.</p>
           </dd>
         </dl>
         <div class="slides" role="group" aria-label="shelfCAM images">
