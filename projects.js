@@ -1,3 +1,6 @@
+// Videos stop when their slide, project or filter is left.
+const pause = (element) => element.querySelectorAll("video").forEach((video) => video.pause());
+
 // Category filter: a project belongs to every category listed in its data-categories attribute.
 const projects = [...document.querySelectorAll(".project")];
 const filters = document.querySelector(".filters");
@@ -15,6 +18,7 @@ filters.addEventListener("click", (event) => {
     const match = !active || project.dataset.categories.split(" ").includes(button.dataset.category);
     project.hidden = !match;
     if (match) shown++;
+    else pause(project);
   }
   empty.hidden = shown > 0;
 });
@@ -22,6 +26,7 @@ filters.addEventListener("click", (event) => {
 // Click an image to expand or collapse its project.
 function setOpen(project, open) {
   project.classList.toggle("open", open);
+  if (!open) pause(project);
   project.querySelector(".toggle").setAttribute("aria-expanded", String(open));
 }
 for (const project of projects) {
@@ -58,7 +63,7 @@ for (const slides of document.querySelectorAll(".slides")) {
   // Clicks move from the image last asked for, so quick clicks still count while it is sliding.
   let index = 0;
   let settled;
-  const show = (i) => { index = i; counter.textContent = `${i + 1} / ${total}`; };
+  const show = (i) => { index = i; pause(list); counter.textContent = `${i + 1} / ${total}`; };
   const move = (step) => {
     show((index + step + total) % total);
     list.scrollTo({ left: index * list.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
@@ -66,6 +71,7 @@ for (const slides of document.querySelectorAll(".slides")) {
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   list.addEventListener("keydown", (event) => {
+    if (event.target !== list) return; // a video uses the arrow keys itself
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (step) { event.preventDefault(); move(step); }
   });

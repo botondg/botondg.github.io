@@ -87,10 +87,11 @@ a:hover { text-decoration: underline; text-underline-offset: .3em; text-decorati
 .details { display: grid; grid-template: 0fr / minmax(0, 1fr); visibility: hidden; transition: grid-template-rows var(--ease), visibility .45s; }
 .open .details { grid-template-rows: 1fr; visibility: visible; }
 .details > div { overflow: hidden; }
-.details h3 { padding-top: 1.25rem; font-size: 1.125rem; font-weight: 400; }
+.details h3 { display: flex; justify-content: space-between; gap: 1.5rem; padding-top: 1.25rem; font-size: 1.125rem; font-weight: 400; }
 .details h3 + p { padding: .5rem 0 2.5rem; color: var(--muted); }
 .details .rows { grid-template-columns: 7rem 1fr; gap: .35rem 1rem; margin-bottom: 1.5rem; font-size: .8125rem; }
 .details .rows dt { text-align: left; line-height: inherit; }
+.details dd a { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .text > * + *, .text li + li { margin-top: .75rem; }
 .text ul { padding-left: 1.1rem; }
 .details .text strong { display: inline; }
@@ -102,6 +103,9 @@ a:hover { text-decoration: underline; text-underline-offset: .3em; text-decorati
 .slides ul:focus-visible { outline-offset: -2px; }
 .slides li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .slides img { display: block; width: 100%; height: auto; }
+/* Portrait and landscape together: every slide gets the same frame */
+.slides video { display: block; width: 100%; height: auto; background: var(--bg); }
+.mixed img, .mixed video { aspect-ratio: 3 / 2; object-fit: contain; }
 .slides-bar { display: flex; justify-content: flex-end; align-items: center; gap: .25rem; margin-top: .35rem; font-size: .8125rem; }
 .slides-bar button { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.125rem; cursor: pointer; }
 .slides-bar button:hover { background: var(--line); }
@@ -165,5 +169,6 @@ html:has(.game[open]) { overflow: hidden; }
   .rows dt { text-align: left; }
   .rows dd { margin-bottom: 1.25rem; }
   .details .rows dd { margin-bottom: .6rem; }
+  .mixed img, .mixed video { aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
